@@ -182,3 +182,19 @@ describe("links to the source", () => {
     }
   });
 });
+
+describe("getting an API key", () => {
+  it("links to the Claude Console to create a key and set a spend limit, opening safely in a new tab", () => {
+    const { root } = setup();
+    const note = root.querySelector("#key-note")!;
+    const links = [...note.querySelectorAll<HTMLAnchorElement>("a")];
+    expect(links.map((a) => [a.textContent, a.href])).toEqual([
+      ["Create one in the Claude Console", "https://platform.claude.com/settings/keys"],
+      ["set a spend limit", "https://platform.claude.com/settings/limits"],
+    ]);
+    for (const a of links) expect(a.rel).toBe("noopener noreferrer");
+    expect(note.textContent).toContain("billed separately from a Claude subscription");
+    // The key input still points screen readers at the note.
+    expect(root.querySelector("#api-key")!.getAttribute("aria-describedby")).toBe("key-note");
+  });
+});

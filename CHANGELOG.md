@@ -7,6 +7,8 @@ All notable changes to ai-discovery-context are documented here. The format is b
 ## [Unreleased]
 
 ### Added
+- The API key panel links to the Claude Console to create a key and to set a spend limit, and notes
+  that API usage is billed separately from a Claude subscription.
 - An About button in the header opens a dialog explaining what the site is and does, the two ways to use it
   (watch a recording, or chat live with your own key), the simulated agent, and how the key is handled.
 

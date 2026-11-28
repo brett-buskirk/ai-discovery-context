@@ -25,6 +25,9 @@ import { renderThemePicker } from "./theme";
 import { renderCall, renderTurn } from "./timeline";
 
 export const SOURCE_URL = "https://github.com/brett-buskirk/ai-discovery-context";
+/** Where to create an API key, and where to cap spending. console.anthropic.com redirects to these. */
+export const CONSOLE_KEYS_URL = "https://platform.claude.com/settings/keys";
+export const CONSOLE_LIMITS_URL = "https://platform.claude.com/settings/limits";
 
 /** What the panels render from: a live Session, or a recording being replayed. */
 type Conversation = { config: SessionConfig; calls: readonly CallRecord[]; turns: readonly Turn[] };
@@ -74,12 +77,25 @@ export function renderApp(root: HTMLElement, options: AppOptions = {}): void {
   const keyLoaded = el("div", { class: "row key-loaded", hidden: true }, keyStatus, forgetButton);
 
   const keyNote = el(
-    "p",
-    { id: "key-note", class: "note" },
-    "Your key goes straight from this browser to api.anthropic.com. It's kept in this tab's memory only. " +
-      "It's never saved, and it's gone when you close or reload the page. Use a dedicated key in a workspace " +
-      "with a low spend limit. A short conversation costs a few cents. No key? You can still watch a recorded " +
-      "conversation in the next section.",
+    "div",
+    { id: "key-note", class: "note key-note" },
+    el(
+      "p",
+      {},
+      "Don't have a key? ",
+      externalLink(CONSOLE_KEYS_URL, "Create one in the Claude Console"),
+      ". API usage is billed separately from a Claude subscription. You can ",
+      externalLink(CONSOLE_LIMITS_URL, "set a spend limit"),
+      " there too.",
+    ),
+    el(
+      "p",
+      {},
+      "Your key goes straight from this browser to api.anthropic.com. It's kept in this tab's memory only. " +
+        "It's never saved, and it's gone when you close or reload the page. Use a dedicated key in a workspace " +
+        "with a low spend limit. A short conversation costs a few cents. No key? You can still watch a recorded " +
+        "conversation in the next section.",
+    ),
   );
 
   // ---------- Model and chat ----------
