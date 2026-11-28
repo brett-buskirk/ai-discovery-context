@@ -14,4 +14,7 @@
   including tests and fixtures.
 - **Prices** live in `src/pricing/pricing.json`. Check them against Anthropic's pricing page and update
   `asOf` in the same change.
-- Merges to `main` deploy to GitHub Pages.
+- **Recordings** in `src/recordings/` are real exports from the live site. Check a new one for keys and
+  headers before adding it, and list it in `src/recordings/index.ts`. Tests check both.
+- **Dependabot** opens weekly update PRs. They're reviewed and merged like any other change.
+- Merges to `main` deploy to GitHub Pages. Releases follow the steps in `CLAUDE.md` → Releases.

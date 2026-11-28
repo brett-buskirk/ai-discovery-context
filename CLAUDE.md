@@ -42,14 +42,19 @@ scenario is the Northwind Outfitters support agent from that build.
 - Don't guess Claude API or SDK shapes from memory. Check the current docs or SDK types.
 
 ## How it runs (decided)
-- **Live, bring-your-own-key only.** The visitor pastes their own Anthropic API key, and the page calls
-  the API directly from the browser. There is no server and there are no recordings.
+- **Two ways in, no server either way.**
+  - **Live chat, bring your own key.** The visitor pastes their own Anthropic API key, and the page calls the
+    API directly from the browser. The key panel links to the Claude Console to create a key and set a spend
+    limit.
+  - **Recorded conversations, no key.** Real sessions exported from the live page, committed in
+    `src/recordings/`, and replayed through the same views. A replay never calls the API.
 - The Northwind tools (`get_customer`, `lookup_order`, `list_orders`, `process_refund`,
   `escalate_to_human`) and their fake backend run in the browser, ported from Build 01 and extended. All
   data is fictional.
-- The visitor picks the model for each session (Sonnet 5.5, Opus 5.5, Haiku 5.5) to compare token use and
-  cost. Changing models starts a new session. Switching partway through would invalidate caching and
-  thinking blocks and confuse the comparison.
+- The visitor picks the model (Sonnet 5.5, Opus 5.5, Haiku 5.5) and whether prompt caching is on, per
+  conversation. Changing either starts a new conversation: switching partway through would invalidate the
+  cache and thinking blocks and confuse the comparison. Effort is fixed at `medium` for every model (the
+  defaults differ), so model comparisons are fair.
 
 ## Stack (decided)
 - **Vite + TypeScript**, with no UI framework (plain DOM). Use `strict` TypeScript.
@@ -57,13 +62,17 @@ scenario is the Northwind Outfitters support agent from that build.
   `POST /v1/messages/count_tokens`), with the
   `anthropic-dangerous-direct-browser-access: true` header that browsers need. The inspector shows the exact
   body the code sends. Request and response shapes come from the SDK's types, not hand-written interfaces.
-  Because there is no SDK client, the code handles retries (429, 5xx, `retry-after`) and error types itself.
+  Because there is no SDK client, the code handles retries itself, mirroring the SDK: `x-should-retry` wins,
+  otherwise 408, 409, 429, and 5xx retry (2 retries) after `retry-after-ms` / `retry-after` or backoff.
 - **Tests: Vitest** with `fetch` mocked. Tests never call the real API or spend money. The agent loop, tool
   handlers, token and cost math, and key-masking all need tests.
 - **Deploy:** `.github/workflows/pages.yml` runs the CI gates, builds `dist/`, and publishes it with the
   official Pages actions on every push to `main`. Pages' source is set to "GitHub Actions" in the repo
-  settings. Vite's `base` is `/ai-discovery-context/` (the repo name; change both together). AgentGate flags workflow edits as a scope warning, which
-  is expected. Keep workflow changes in their own PR.
+  settings. Vite's `base` is `/ai-discovery-context/`: the repo name, so a rename means changing it, the
+  absolute URLs in `index.html`, and `package.json`'s `name` together (a build test checks they agree).
+  AgentGate flags workflow edits as a scope warning, which is expected. Keep workflow changes in their own PR.
+- **Dependencies:** `.github/dependabot.yml` opens weekly PRs for npm (minor and patch grouped, majors one at a
+  time) and for the SHA-pinned GitHub Actions. They go through CI, AgentGate, and Brett's review like any PR.
 
 ## Key-handling rules (this page holds a live credential, so these are non-negotiable)
 - **The key stays in JavaScript memory only.** Never write it to localStorage, sessionStorage, cookies,
@@ -89,6 +98,8 @@ scenario is the Northwind Outfitters support agent from that build.
   It is never described as "vibe coding". Include the standard disclaimer: unofficial, not affiliated with
   or endorsed by Anthropic.
 - The site is static and must work from GitHub Pages with no server.
+- The site is AI Context Discovery. Keep the About dialog (`src/ui/about.ts`), README, and link-preview tags
+  in step with what the page actually does.
 - Styling and theming follow the `ccaf-study/practice-exam` palette and fonts: CSS variables,
   `:focus-visible` outlines, colour never the only signal, and respect for `prefers-reduced-motion`.
 - **Themes**: Auto (follows the OS), Light, Dark, Sepia, and High contrast, as `data-theme` on `<html>`. Every
@@ -108,7 +119,7 @@ scenario is the Northwind Outfitters support agent from that build.
   bumping it.
 - `src/agent/session.ts`: the hand-written agent loop. `Session.send()` runs one user turn and keeps a
   `CallRecord` per API call: a deep-copied request snapshot, the response, attempts, tool runs, and
-  `resentMessageCount`. A turn that can't finish (refusal, `max_tokens`, error, call limit) is rolled back
+  `resentMessageCount`. A turn that can't finish (refusal, `max_tokens`, error, call limit, cancelled) is rolled back
   out of `messages` so the conversation stays valid. Its call records are kept. Cancelling (the Stop button's
   `AbortSignal`) is checked before every call and during retry waits. It ends the turn as `cancelled`.
   `SessionConfig.caching` adds a top-level `cache_control: {type: "ephemeral"}` (automatic caching: the
@@ -123,7 +134,9 @@ scenario is the Northwind Outfitters support agent from that build.
 - `src/security/key-store.ts`: `KeyStore` holds the key in a `#private` field. Nothing else should keep a
   copy, except `Session`, which also uses a `#private` field.
 - `src/ui/dom.ts`: `el()`, the only way the app builds DOM. Children are text, and `on*` attributes throw.
-- `src/ui/app.ts`: the page (key entry, model picker, chat, timeline).
+- `src/ui/app.ts`: the page and its wiring: header (About, source link, theme), key entry with the Console
+  links, model and caching pickers, sample-data sheet, recordings, chat card with Send/Stop, export, and the
+  growth, comparison, and timeline panels. Live turns and replays share `logCall()` and `finishTurn()`.
 - `src/pricing/pricing.json`: list prices, with `asOf` and `source`. **Re-check against the source before
   changing it, and bump `asOf`.** `src/pricing/cost.ts`: `costOf()` (input, 5m/1h cache writes, cache reads,
   output; Haiku 5.5's >100K tier counts cache tokens toward the threshold) and `formatUsd()`.
@@ -134,7 +147,7 @@ scenario is the Northwind Outfitters support agent from that build.
   texture, not a third colour).
 - `src/ui/growth-panel.ts` and `src/ui/svg.ts`: headline tiles, the stacked SVG bar chart (a native `<title>`
   tooltip per bar), and the per-call table, which is the chart's accessible view. Chart colours are a
-  one-hue blue ramp checked with the dataviz palette validator in both modes (`--viz-*` in `styles.css`).
+  one-hue blue ramp per theme, each checked with the dataviz palette validator (`--viz-*` in `styles.css`).
 - `src/agent/history.ts` and `src/ui/history-panel.ts`: per-conversation summaries (numbers only, never
   message text or the key) kept in page memory for the comparison table. They're never persisted.
 - `src/northwind/scenarios.ts` and `src/ui/sample-sheet.ts`: scenarios to try and the on-page sample-data
@@ -168,13 +181,21 @@ scenario is the Northwind Outfitters support agent from that build.
 - `test/`: Vitest tests (jsdom). `test/support/mock-api.ts` is a scripted fake of the Messages API. Use
   it, never the real API. `test/no-runtime-deps.test.ts` fails if anything in `src/` imports
   runtime code from an npm package. `test/no-html-sinks.test.ts` fails on `innerHTML`, `eval`, and other
-  string-to-HTML or string-to-code APIs. `test/build.test.ts` builds the real page and checks the CSP.
-  Don't weaken or skip any of these.
+  string-to-HTML or string-to-code APIs. `test/build.test.ts` builds the real page and checks the CSP, the
+  script order, the link-preview tags, and that every path uses the repo name. `test/recordings.test.ts`
+  keeps keys and headers out of the recordings. Don't weaken or skip any of these.
 - `.github/workflows/`: `ci.yml` (typecheck, tests, build, no SDK in `dist/`, on every PR), `pages.yml`
   (the same gates, then deploy on push to `main`), and `agentgate.yml` (the guardrail; don't edit without
   Brett). Third-party actions are pinned to commit SHAs.
 - `tsconfig.json` covers browser code (`src/`, DOM types, no Node). `tsconfig.node.json` covers tests and
   `vite.config.ts` (Node types).
+
+## Releases
+1. A release PR moves the changelog's Unreleased entries under a dated `## [x.y.z]` heading, adds the compare
+   link, and sets the version with `npm version x.y.z --no-git-tag-version`.
+2. A **draft** GitHub release is prepared for Brett to review.
+3. After the PR merges, the draft is published with its target set to that merge commit (not a moving
+   `main`), which creates the tag. Publishing is public, so it waits for Brett's go-ahead.
 
 ## Commands
 - `npm run dev`: local dev server (no CSP). `npm run build`: typecheck, then build to `dist/`.
