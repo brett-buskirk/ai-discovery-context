@@ -1,4 +1,4 @@
-# CLAUDE.md — discovery-context
+# CLAUDE.md — ai-discovery-context
 
 Project-level guide. The machine-wide policy (`/etc/claude-code/CLAUDE.md`) still applies in full:
 branch → PR → Brett merges, never commit to `main`, tests ship with the change, signed commits with a
@@ -6,7 +6,7 @@ branch → PR → Brett merges, never commit to `main`, tests ship with the chan
 
 ## What this is
 A public, static site in Brett's **AI Discovery** series, live at
-https://brett-buskirk.github.io/discovery-context/. It shows what actually happens
+https://brett-buskirk.github.io/ai-discovery-context/. It shows what actually happens
 during an agent interaction with the Claude API:
 - **Every API call**, not just every user turn. A tool loop makes several requests per user message, and
   each one resends the entire conversation.
@@ -61,7 +61,7 @@ scenario is the Northwind Outfitters support agent from that build.
   handlers, token and cost math, and key-masking all need tests.
 - **Deploy:** `.github/workflows/pages.yml` runs the CI gates, builds `dist/`, and publishes it with the
   official Pages actions on every push to `main`. Pages' source is set to "GitHub Actions" in the repo
-  settings. Vite's `base` is `/discovery-context/`. AgentGate flags workflow edits as a scope warning, which
+  settings. Vite's `base` is `/ai-discovery-context/` (the repo name; change both together). AgentGate flags workflow edits as a scope warning, which
   is expected. Keep workflow changes in their own PR.
 
 ## Key-handling rules (this page holds a live credential, so these are non-negotiable)

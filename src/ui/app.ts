@@ -23,7 +23,7 @@ import { renderSampleSheet } from "./sample-sheet";
 import { renderThemePicker } from "./theme";
 import { renderCall, renderTurn } from "./timeline";
 
-export const SOURCE_URL = "https://github.com/brett-buskirk/discovery-context";
+export const SOURCE_URL = "https://github.com/brett-buskirk/ai-discovery-context";
 
 /** What the panels render from: a live Session, or a recording being replayed. */
 type Conversation = { config: SessionConfig; calls: readonly CallRecord[]; turns: readonly Turn[] };
