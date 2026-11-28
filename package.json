@@ -1,7 +1,7 @@
 {
   "name": "ai-discovery-context",
   "private": true,
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "AI Context Discovery: see what an AI agent actually sends and receives, one API call at a time.",
   "license": "MIT",
   "type": "module",
