@@ -187,6 +187,7 @@ button.stop { background: var(--weak); border-color: var(--weak); color: var(--o
 button.stop::before { content: "■ "; } /* an icon, so colour isn't the only signal */
 
 .note, .disclaimer { color: var(--muted); font-size: 0.9rem; }
+.key-note p { margin: 0.5rem 0 0; }
 .error { color: var(--weak); min-height: 1.5em; margin: 0.25rem 0 0; }
 .error:empty { min-height: 0; }
 
