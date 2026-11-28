@@ -6,6 +6,15 @@ All notable changes to ai-discovery-context are documented here. The format is b
 
 ## [Unreleased]
 
+### Added
+- An About button in the header opens a dialog explaining what the site is and does, the two ways to use it
+  (watch a recording, or chat live with your own key), the simulated agent, and how the key is handled.
+
+### Changed
+- The site is now called AI Context Discovery: page heading, browser title, link previews, and preview image.
+- The two dropdowns are labelled by whether they need a key ("API key needed" / "no key needed"), start
+  closed, and close once you pick a scenario or recording.
+
 ### Fixed
 - The live page was blank after the repository was renamed to `ai-discovery-context`: the build still
   loaded its scripts and styles from `/discovery-context/`. The base path, canonical and link-preview URLs,

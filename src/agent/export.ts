@@ -14,7 +14,8 @@ export type SessionExport = {
   format: typeof EXPORT_FORMAT;
   version: typeof EXPORT_VERSION;
   exportedAt: string;
-  app: { name: "Context Discovery"; version: string };
+  /** The app that wrote the file. Older exports say "Context Discovery", the name before the rename. */
+  app: { name: string; version: string };
   /** The price table's date, so a reader knows which prices the page used. */
   pricingAsOf: string;
   config: SessionConfig;
@@ -34,7 +35,7 @@ export function buildSessionExport(
     format: EXPORT_FORMAT,
     version: EXPORT_VERSION,
     exportedAt: now.toISOString(),
-    app: { name: "Context Discovery", version: appVersion },
+    app: { name: "AI Context Discovery", version: appVersion },
     pricingAsOf: PRICING.asOf,
     config: { ...source.config },
     turns: structuredClone([...source.turns]),
@@ -64,7 +65,7 @@ export function exportFileName(model: string, now: Date = new Date()): string {
 export function parseSessionExport(value: unknown): SessionExport {
   const v = value as Partial<SessionExport> | null;
   if (!v || typeof v !== "object" || v.format !== EXPORT_FORMAT) {
-    throw new Error("This isn't a Context Discovery session export.");
+    throw new Error("This isn't an AI Context Discovery session export.");
   }
   if (v.version !== EXPORT_VERSION) throw new Error(`Unsupported export version: ${String(v.version)}.`);
   if (!v.config || !MODELS.some((m) => m.id === v.config?.model)) throw new Error("The export names an unknown model.");

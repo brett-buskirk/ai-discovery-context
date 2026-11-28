@@ -38,7 +38,7 @@ describe("buildSessionExport", () => {
       format: EXPORT_FORMAT,
       version: 1,
       exportedAt: "2026-11-25T14:03:00.000Z",
-      app: { name: "Context Discovery", version: pkg.version },
+      app: { name: "AI Context Discovery", version: pkg.version },
       config: { model: "claude-haiku-5-5", effort: "medium" },
     });
     expect(data.pricingAsOf).toMatch(/^\d{4}-\d{2}-\d{2}$/);

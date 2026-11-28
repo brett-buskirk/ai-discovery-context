@@ -1,6 +1,6 @@
 # Roadmap
 
-_What's planned for Context Discovery. Each item is one focused pull request. Check items off as they ship._
+_What's planned for AI Context Discovery. Each item is one focused pull request. Check items off as they ship._
 
 ## v0.1: first public version
 - [x] **Project plan**: `CLAUDE.md`, README, roadmap.

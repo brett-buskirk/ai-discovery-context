@@ -33,7 +33,7 @@ def main() -> None:
     # Text, left column.
     d.text((72, 92), "AI DISCOVERY SERIES", font=font("Lato-Bold.ttf", 26), fill=MUTED)
     title = font("Lato-Black.ttf", 80)
-    d.text((72, 128), "Context", font=title, fill=INK)
+    d.text((72, 128), "AI Context", font=title, fill=INK)
     d.text((72, 216), "Discovery", font=title, fill=INK)
     body = font("Lato-Regular.ttf", 32)
     for i, line in enumerate(["See what an AI agent actually", "sends and receives, one API", "call at a time."]):

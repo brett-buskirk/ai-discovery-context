@@ -15,7 +15,8 @@ during an agent interaction with the Claude API:
 - **Context growth**: how much of each request is resent history and how much is new.
 - **Token usage and cost**, per call and cumulative, using the API's own `usage` numbers.
 
-Public name: **Context Discovery**. The project grew out of Build 01 of
+Public name: **AI Context Discovery** ("Context Discovery" before the repo rename; the export format id
+`context-discovery-session` keeps the old name so existing files still load). The project grew out of Build 01 of
 [ccaf-study](https://github.com/brett-buskirk/ccaf-study) (`raw-agent.ts`, the hand-written loop). The demo
 scenario is the Northwind Outfitters support agent from that build.
 
@@ -157,6 +158,9 @@ scenario is the Northwind Outfitters support agent from that build.
   (`logCall`, `finishTurn` in `app.ts`) and never call the API.
 - `src/ui/markdown.ts`: renders the agent's replies (tables, lists, bold, code) without HTML strings. Only
   the agent's chat bubbles use it. The inspector always shows the raw reply.
+- `src/ui/about.ts`: the About dialog (a native `<dialog>`) opened from the header: what the site is, the
+  two ways to use it, the agent, what you'll see, and how the key is handled. Keep it accurate as features
+  change.
 - `src/ui/handoff.ts`: the escalation card shown in the transcript when `escalate_to_human` runs.
 - `src/ui/timeline.ts`: the timeline and inspector. Calls are grouped under the user message that caused
   them. Each call shows its headers (key replaced by a placeholder), settings, `system`, `tools`, and every
