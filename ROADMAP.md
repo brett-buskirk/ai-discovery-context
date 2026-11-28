@@ -22,15 +22,21 @@ _What's planned for AI Context Discovery. Each item is one focused pull request.
 - [x] **Sample-data sheet**: an on-page reference of who and what exists, with scenarios to try.
 - [x] **Pages deployment**: GitHub Actions build and publish on merge to `main`.
 
-## Later
+## Since v0.1 (v0.1.2 and v0.1.3)
+- [x] Replay mode: recorded conversations for visitors without a key, played through the same views.
+- [x] Session export (JSON, never including the key or headers).
+- [x] Prompt caching mode with real `cache_read` / `cache_creation` numbers, and a labelled estimate of the
+      cost without caching.
+- [x] Stop button for a running message.
 - [x] Theme picker: Auto, Light, Dark, Sepia, and High contrast.
-- [x] Chat card and a "this is a simulation" note.
+- [x] Chat card, a "this is a simulation" note, and an About dialog.
+- [x] Formatted agent replies (Markdown rendered without HTML strings).
+- [x] Link previews, a favicon, and links to the source and to the Claude Console.
+- [x] Dependabot for npm and the pinned GitHub Actions.
+
+## Ideas
 - [ ] Per-segment token counts from `count_tokens`: how much of each request is the system prompt and tool
       definitions, compared with the ~4-characters-per-token rule of thumb.
-- [x] Prompt caching mode with real `cache_read` / `cache_creation` numbers.
-- [x] Stop button for a running message.
-- [ ] What-if comparisons, clearly labelled as estimates: prompt caching on or off, trimmed tool results,
-      other models' prices.
-- [x] Session export (JSON, never including the key or headers).
-- [x] Replay mode: recorded conversations for visitors without a key, played through the same views.
+- [ ] More what-if comparisons, clearly labelled as estimates: trimmed tool results, other models' prices.
+- [ ] A recording with prompt caching on.
 - [ ] A note on message threads (beta): smaller uploads, same bill.

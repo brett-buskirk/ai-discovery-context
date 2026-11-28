@@ -13,6 +13,10 @@ All notable changes to ai-discovery-context are documented here. The format is b
   (watch a recording, or chat live with your own key), the simulated agent, and how the key is handled.
 
 ### Changed
+- Prices re-checked against Anthropic's pricing page on 2026-11-28 (unchanged); the "as of" date shown on
+  the page is updated.
+- Documentation pass: README, ROADMAP, CONTRIBUTING, and `CLAUDE.md` describe the site as it is now,
+  including recordings, caching, export, the Stop button, the About dialog, Dependabot, and the release steps.
 - The site is now called AI Context Discovery: page heading, browser title, link previews, and preview image.
 - The two dropdowns are labelled by whether they need a key ("API key needed" / "no key needed"), start
   closed, and close once you pick a scenario or recording.

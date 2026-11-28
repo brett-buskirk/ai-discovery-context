@@ -24,31 +24,40 @@ and shows every request and response as it happens.
 - **Prompt caching.** Turn it on to see the history still sent in full on every call, with the cached part
   billed at a fraction of the input price, and compare the cost against a run without it.
 - **What a human reviewer receives.** When the agent escalates, a card shows the exact handoff fields.
+- **Control over spending.** A Stop button cancels a running message, and the cost so far is always shown.
+- **Export.** Download any conversation as JSON: every request, response, and usage number, with no key or
+  headers.
 - **Themes.** Auto (matches your system), Light, Dark, Sepia, and High contrast.
 - **Model comparisons.** Switch between Claude Sonnet 5.5, Opus 5.5, and Haiku 5.5. Each conversation's
   numbers stay in a comparison table until you reload the page.
+
+New here? The **About** button at the top of the page explains it all in a minute.
 
 ## No API key? Watch a recording
 
 The page includes recorded conversations, made on the live site and played back step by step through the
 same views. Nothing is sent to the API during a replay, so it's free. Pick one under **Recorded
-conversations** in the conversation panel.
+conversations (no key needed)** in the conversation panel.
 
 ## How it works
 
-You paste your own Anthropic API key. The page calls the Claude API straight from your browser, with no
-server in between. The key is never stored: it stays in page memory and is gone when you close or reload
-the tab. The only thing the page saves in your browser is your theme choice. The page loads no third-party code, and its Content-Security-Policy only allows connections to
-`api.anthropic.com`.
+To chat live, paste your own Anthropic API key. Don't have one? Create it in the
+[Claude Console](https://platform.claude.com/settings/keys). API usage is billed separately from a Claude
+subscription, and you can [set a spend limit](https://platform.claude.com/settings/limits) there.
+
+The page calls the Claude API straight from your browser, with no server in between. The key is never
+stored: it stays in page memory and is gone when you close or reload the tab. The only thing the page saves
+in your browser is your theme choice. The page loads no third-party code, and its Content-Security-Policy
+only allows connections to `api.anthropic.com`.
 
 Use a dedicated key in a workspace with a low spend limit. A short conversation costs a few cents on
 Sonnet or Opus, and a fraction of a cent on Haiku.
 
 The demo agent is a customer support agent for Northwind Outfitters, a fictional outdoor gear store. It can
 look up customers, look up and list orders, issue refunds, and escalate to a human. All of its data is made
-up and runs in your browser. The page's **Sample data and scenarios to try** panel lists every customer and
-order, with ready-made messages that exercise each path: refunds over the limit, shared names, cancelled
-orders, and more.
+up and runs in your browser. The page's **Sample data and scenarios to try (API key needed)** panel lists
+every customer and order, with ready-made messages that exercise each path: refunds over the limit, shared
+names, cancelled orders, and more.
 
 ## Background
 
