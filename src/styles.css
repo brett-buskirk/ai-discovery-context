@@ -426,6 +426,7 @@ dialog.about {
 }
 dialog.about::backdrop { background: rgb(0 0 0 / 0.55); }
 dialog.about h2 { margin: 0 0 0.5rem; }
+dialog.about h2:focus { outline: none; } /* focused by script on open, not by the visitor */
 dialog.about h3 { font-size: 1rem; margin: 1rem 0 0.25rem; }
 dialog.about p, dialog.about ul { margin: 0 0 0.5rem; }
 dialog.about ul { padding-left: 1.25rem; }

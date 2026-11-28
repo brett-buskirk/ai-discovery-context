@@ -16,6 +16,8 @@ All notable changes to ai-discovery-context are documented here. The format is b
   closed, and close once you pick a scenario or recording.
 
 ### Fixed
+- The About dialog opened scrolled down to its source link. It now starts at the top, with focus on its
+  heading, every time it opens.
 - The live page was blank after the repository was renamed to `ai-discovery-context`: the build still
   loaded its scripts and styles from `/discovery-context/`. The base path, canonical and link-preview URLs,
   source links, preview image, and docs now use the new name, and a test ties the base path to the repo
