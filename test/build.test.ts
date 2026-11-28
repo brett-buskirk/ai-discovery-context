@@ -51,7 +51,7 @@ describe("built index.html", () => {
     const doc = new DOMParser().parseFromString(html, "text/html");
     const meta = (key: string) =>
       doc.querySelector(`meta[property="${key}"], meta[name="${key}"]`)?.getAttribute("content");
-    expect(meta("og:title")).toBe("Context Discovery");
+    expect(meta("og:title")).toBe("AI Context Discovery");
     expect(meta("og:url")).toBe("https://brett-buskirk.github.io/ai-discovery-context/");
     expect(meta("og:image")).toBe("https://brett-buskirk.github.io/ai-discovery-context/og-image.png");
     expect(meta("twitter:card")).toBe("summary_large_image");

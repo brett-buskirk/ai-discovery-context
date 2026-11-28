@@ -14,6 +14,7 @@ import {
 import { PRICING } from "../pricing/cost";
 import { RECORDINGS, loadRecording, type RecordingInfo } from "../recordings";
 import { KeyStore } from "../security/key-store";
+import { renderAbout } from "./about";
 import { el, externalLink } from "./dom";
 import { renderGrowthPanel } from "./growth-panel";
 import { HANDOFF_TOOL, renderHandoff } from "./handoff";
@@ -110,13 +111,18 @@ export function renderApp(root: HTMLElement, options: AppOptions = {}): void {
   // Shown only while a message is running. The agent can make up to 10 calls for one message, and each one
   // is billed, so the visitor needs a way out.
   const stopButton = el("button", { type: "button", class: "stop", hidden: true }, "Stop");
+  const about = renderAbout(SOURCE_URL);
+
   // ---------- Recordings ----------
   const recordingList = el(
     "ul",
     { class: "recordings" },
     ...RECORDINGS.map((info) => {
       const button = el("button", { type: "button", class: "secondary" }, "Watch");
-      button.addEventListener("click", () => void playRecording(info));
+      button.addEventListener("click", () => {
+        recordingsPanel.open = false; // close the list once a choice is made
+        void playRecording(info);
+      });
       return el(
         "li",
         {},
@@ -124,6 +130,19 @@ export function renderApp(root: HTMLElement, options: AppOptions = {}): void {
         el("p", { class: "note" }, `${modelLabel(info.model)}. ${info.description}`),
       );
     }),
+  );
+  // Closed by default, like the sample-data sheet, so a first visit starts with a short page.
+  const recordingsPanel = el(
+    "details",
+    { class: "sample-sheet recordings-panel" },
+    el("summary", {}, "Recorded conversations (no key needed)"),
+    el(
+      "p",
+      { class: "note" },
+      "Real conversations, recorded on this page and played back here. Nothing is sent to the API during a " +
+        "replay, so it's free. Everything below the chat fills in just as it did live.",
+    ),
+    recordingList,
   );
   const replayText = el("p", {});
   const skipButton = el("button", { type: "button", class: "secondary" }, "Show all now");
@@ -143,8 +162,14 @@ export function renderApp(root: HTMLElement, options: AppOptions = {}): void {
     el(
       "header",
       { class: "page-header" },
-      el("h1", {}, "Context Discovery"),
-      el("div", { class: "header-tools row" }, externalLink(SOURCE_URL, "Source on GitHub"), renderThemePicker()),
+      el("h1", {}, "AI Context Discovery"),
+      el(
+        "div",
+        { class: "header-tools row" },
+        about.button,
+        externalLink(SOURCE_URL, "Source on GitHub"),
+        renderThemePicker(),
+      ),
     ),
     el("p", { class: "tagline" }, "See what an AI agent actually sends and receives, one API call at a time."),
     el(
@@ -181,18 +206,7 @@ export function renderApp(root: HTMLElement, options: AppOptions = {}): void {
         messageInput.value = prompt;
         if (!messageInput.disabled) messageInput.focus();
       }),
-      el(
-        "details",
-        { class: "sample-sheet recordings-panel", open: true },
-        el("summary", {}, "Recorded conversations (no key needed)"),
-        el(
-          "p",
-          { class: "note" },
-          "Real conversations, recorded on this page and played back here. Nothing is sent to the API during a " +
-            "replay, so it's free. Everything below the chat fills in just as it did live.",
-        ),
-        recordingList,
-      ),
+      recordingsPanel,
       el(
         "div",
         { class: "chat-card" },
@@ -226,13 +240,14 @@ export function renderApp(root: HTMLElement, options: AppOptions = {}): void {
       ),
       timeline,
     ),
+    about.dialog,
     el(
       "footer",
       { class: "page-footer" },
       el(
         "p",
         {},
-        "Context Discovery is part of the AI Discovery series. ",
+        "AI Context Discovery is part of the AI Discovery series. ",
         externalLink(SOURCE_URL, "Source code on GitHub"),
         " (MIT License).",
       ),

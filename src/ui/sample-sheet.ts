@@ -16,12 +16,16 @@ export function describeOrder(o: OrderRecord): string {
 
 /** @param onTry called with a scenario's prompt, to put it in the message box. */
 export function renderSampleSheet(onTry: (prompt: string) => void): HTMLElement {
+  const sheet = el("details", { class: "sample-sheet" });
   const scenarios = el(
     "ul",
     { class: "scenarios" },
     ...SCENARIOS.map((s) => {
       const button = el("button", { type: "button", class: "secondary" }, "Use this");
-      button.addEventListener("click", () => onTry(s.prompt));
+      button.addEventListener("click", () => {
+        sheet.open = false; // close the list once a choice is made
+        onTry(s.prompt);
+      });
       return el(
         "li",
         {},
@@ -68,10 +72,8 @@ export function renderSampleSheet(onTry: (prompt: string) => void): HTMLElement 
     ),
   );
 
-  return el(
-    "details",
-    { class: "sample-sheet" },
-    el("summary", {}, "Sample data and scenarios to try"),
+  sheet.append(
+    el("summary", {}, "Sample data and scenarios to try (API key needed)"),
     el(
       "p",
       { class: "note" },
@@ -89,4 +91,5 @@ export function renderSampleSheet(onTry: (prompt: string) => void): HTMLElement 
         "because no tool explains it. Refunds over $500 have to go to a human.",
     ),
   );
+  return sheet;
 }

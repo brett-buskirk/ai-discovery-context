@@ -38,8 +38,8 @@ describe("parseSessionExport", () => {
   });
 
   it.each([
-    ["not an object", null, "isn't a Context Discovery session export"],
-    ["another format", { ...valid(), format: "something-else" }, "isn't a Context Discovery session export"],
+    ["not an object", null, "isn't an AI Context Discovery session export"],
+    ["another format", { ...valid(), format: "something-else" }, "isn't an AI Context Discovery session export"],
     ["a newer version", { ...valid(), version: 2 }, "Unsupported export version: 2"],
     ["an unknown model", { ...valid(), config: { ...valid().config, model: "gpt-x" } }, "unknown model"],
     ["calls without turns", { ...valid(), turns: [] }, "doesn't match its turns"],

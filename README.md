@@ -1,10 +1,10 @@
-# Context Discovery
+# AI Context Discovery
 
 See what an AI agent actually sends and receives, one API call at a time.
 
 **Try it: https://brett-buskirk.github.io/ai-discovery-context/**
 
-Context Discovery is part of the **AI Discovery** series: small, public tools that show what is going on
+AI Context Discovery is part of the **AI Discovery** series: small, public tools that show what is going on
 underneath AI interactions. This one runs a small support agent against the Claude API in your browser
 and shows every request and response as it happens.
 
