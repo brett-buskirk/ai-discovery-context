@@ -22,7 +22,7 @@ _What's planned for AI Context Discovery. Each item is one focused pull request.
 - [x] **Sample-data sheet**: an on-page reference of who and what exists, with scenarios to try.
 - [x] **Pages deployment**: GitHub Actions build and publish on merge to `main`.
 
-## Since v0.1 (v0.1.2 and v0.1.3)
+## Since v0.1 (shipped in v0.1.2 and v0.1.3)
 - [x] Replay mode: recorded conversations for visitors without a key, played through the same views.
 - [x] Session export (JSON, never including the key or headers).
 - [x] Prompt caching mode with real `cache_read` / `cache_creation` numbers, and a labelled estimate of the

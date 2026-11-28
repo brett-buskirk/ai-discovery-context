@@ -6,28 +6,36 @@ All notable changes to ai-discovery-context are documented here. The format is b
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-11-28
+
+The site is now AI Context Discovery, at a new address, with an About dialog and a pointer to where API keys
+come from.
+
 ### Added
-- The API key panel links to the Claude Console to create a key and to set a spend limit, and notes
-  that API usage is billed separately from a Claude subscription.
 - An About button in the header opens a dialog explaining what the site is and does, the two ways to use it
   (watch a recording, or chat live with your own key), the simulated agent, and how the key is handled.
+- The API key panel links to the Claude Console to create a key and to set a spend limit, and notes
+  that API usage is billed separately from a Claude subscription.
 
 ### Changed
+- The site is now called AI Context Discovery: page heading, browser title, link previews, and preview image.
+  The repository is now `ai-discovery-context`, and the site lives at
+  https://brett-buskirk.github.io/ai-discovery-context/.
+- The two dropdowns are labelled by whether they need a key ("API key needed" / "no key needed"), start
+  closed, and close once you pick a scenario or recording.
+- The AgentGate workflow's `actions/checkout` is pinned to the v7.0.1 commit, like the other workflows.
 - Prices re-checked against Anthropic's pricing page on 2026-11-28 (unchanged); the "as of" date shown on
   the page is updated.
 - Documentation pass: README, ROADMAP, CONTRIBUTING, and `CLAUDE.md` describe the site as it is now,
   including recordings, caching, export, the Stop button, the About dialog, Dependabot, and the release steps.
-- The site is now called AI Context Discovery: page heading, browser title, link previews, and preview image.
-- The two dropdowns are labelled by whether they need a key ("API key needed" / "no key needed"), start
-  closed, and close once you pick a scenario or recording.
 
 ### Fixed
-- The About dialog opened scrolled down to its source link. It now starts at the top, with focus on its
-  heading, every time it opens.
 - The live page was blank after the repository was renamed to `ai-discovery-context`: the build still
   loaded its scripts and styles from `/discovery-context/`. The base path, canonical and link-preview URLs,
   source links, preview image, and docs now use the new name, and a test ties the base path to the repo
   name.
+- The About dialog opened scrolled down to its source link. It now starts at the top, with focus on its
+  heading, every time it opens.
 
 ## [0.1.2] - 2026-11-25
 
@@ -93,6 +101,7 @@ First public release. Live at https://brett-buskirk.github.io/ai-discovery-conte
 - Documentation pass: README describes the live site and what it shows; ROADMAP, CONTRIBUTING, and
   `CLAUDE.md` brought in line with what's built.
 
-[Unreleased]: https://github.com/brett-buskirk/ai-discovery-context/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/brett-buskirk/ai-discovery-context/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/brett-buskirk/ai-discovery-context/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/brett-buskirk/ai-discovery-context/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/brett-buskirk/ai-discovery-context/releases/tag/v0.1.1
