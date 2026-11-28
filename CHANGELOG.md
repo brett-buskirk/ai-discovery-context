@@ -1,10 +1,16 @@
 # Changelog
 
-All notable changes to discovery-context are documented here. The format is based on
+All notable changes to ai-discovery-context are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Fixed
+- The live page was blank after the repository was renamed to `ai-discovery-context`: the build still
+  loaded its scripts and styles from `/discovery-context/`. The base path, canonical and link-preview URLs,
+  source links, preview image, and docs now use the new name, and a test ties the base path to the repo
+  name.
 
 ## [0.1.2] - 2026-11-25
 
@@ -39,7 +45,7 @@ formatted replies, conversation export, and link previews.
 
 ## [0.1.1] - 2026-11-25
 
-First public release. Live at https://brett-buskirk.github.io/discovery-context/.
+First public release. Live at https://brett-buskirk.github.io/ai-discovery-context/.
 
 ### Added
 - Initial scaffold.
@@ -70,6 +76,6 @@ First public release. Live at https://brett-buskirk.github.io/discovery-context/
 - Documentation pass: README describes the live site and what it shows; ROADMAP, CONTRIBUTING, and
   `CLAUDE.md` brought in line with what's built.
 
-[Unreleased]: https://github.com/brett-buskirk/discovery-context/compare/v0.1.2...HEAD
-[0.1.2]: https://github.com/brett-buskirk/discovery-context/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/brett-buskirk/discovery-context/releases/tag/v0.1.1
+[Unreleased]: https://github.com/brett-buskirk/ai-discovery-context/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/brett-buskirk/ai-discovery-context/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/brett-buskirk/ai-discovery-context/releases/tag/v0.1.1

@@ -38,7 +38,7 @@ def main() -> None:
     body = font("Lato-Regular.ttf", 32)
     for i, line in enumerate(["See what an AI agent actually", "sends and receives, one API", "call at a time."]):
         d.text((72, 336 + i * 44), line, font=body, fill=INK)
-    d.text((72, 520), "brett-buskirk.github.io/discovery-context", font=font("Lato-Medium.ttf", 24), fill=MUTED)
+    d.text((72, 520), "brett-buskirk.github.io/ai-discovery-context", font=font("Lato-Medium.ttf", 24), fill=MUTED)
 
     # Chart card, right column: each bar is one API call; the light top is what's new, the rest is resent.
     card = (680, 92, 1128, 560)

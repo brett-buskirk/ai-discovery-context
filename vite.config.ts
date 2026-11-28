@@ -17,8 +17,8 @@ function contentSecurityPolicy(): Plugin {
 }
 
 export default defineConfig({
-  // GitHub Pages serves this project at https://<user>.github.io/discovery-context/
-  base: "/discovery-context/",
+  // GitHub Pages serves this project at https://<user>.github.io/ai-discovery-context/
+  base: "/ai-discovery-context/",
   plugins: [contentSecurityPolicy()],
   build: {
     target: "es2022",
