@@ -39,6 +39,24 @@ describe("About", () => {
     [...dialog.querySelectorAll("button")].find((b) => b.textContent === "Close")!.click();
     expect(dialog.open).toBe(false);
   });
+
+  it("starts at the top every time it opens, with focus on its heading", () => {
+    const { root } = setup();
+    const button = [...root.querySelectorAll<HTMLButtonElement>("header button")].find((b) => b.textContent === "About")!;
+    const dialog = root.querySelector<HTMLDialogElement>("dialog.about")!;
+    const close = [...dialog.querySelectorAll("button")].find((b) => b.textContent === "Close")!;
+
+    button.click();
+    expect(dialog.scrollTop).toBe(0);
+    expect(document.activeElement).toBe(dialog.querySelector("h2"));
+
+    // Scrolled to the bottom and closed, then reopened: back at the top.
+    dialog.scrollTop = 500;
+    close.click();
+    button.click();
+    expect(dialog.scrollTop).toBe(0);
+    expect(document.activeElement).toBe(dialog.querySelector("h2"));
+  });
 });
 
 describe("dropdowns", () => {

@@ -11,7 +11,8 @@ export function renderAbout(sourceUrl: string): { button: HTMLButtonElement; dia
   const dialog = el(
     "dialog",
     { class: "about", "aria-labelledby": "about-title" },
-    el("h2", { id: "about-title" }, "About AI Context Discovery"),
+    // Focusable only from script (tabindex -1), so opening the dialog can focus the heading.
+    el("h2", { id: "about-title", tabindex: "-1" }, "About AI Context Discovery"),
     el(
       "p",
       {},
@@ -89,6 +90,11 @@ export function renderAbout(sourceUrl: string): { button: HTMLButtonElement; dia
     // showModal gives focus trapping and Esc-to-close; the attribute fallback is for environments without it.
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");
+    // A modal moves focus to its first focusable element, which here is the source link near the bottom, so
+    // the browser scrolled the dialog down to it. Focus the heading instead and start from the top, every
+    // time it opens.
+    dialog.querySelector<HTMLElement>("#about-title")?.focus({ preventScroll: true });
+    dialog.scrollTop = 0;
   });
   close.addEventListener("click", () => {
     if (typeof dialog.close === "function") dialog.close();
